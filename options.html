@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Zummarize Settings</title>
+    <style>
+      body {
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Arial, sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .container {
+        background-color: #f5f5f5;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+      input[type="text"],
+      select {
+        width: 100%;
+        box-sizing: border-box; /* Include padding and border in the element's total width and height */
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+      button {
+        background-color: #4285f4;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button:hover {
+        background-color: #3367d6;
+      }
+      .status-section {
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        color: white;
+      }
+      .status-available {
+        /* background-color: #28a745; */
+        color: #28a745;
+      }
+      .status-downloadable {
+        border: 1px solid #007bff;
+        border-radius: 5px;
+        color: black;
+      }
+      .status-downloading {
+        background-color: #17a2b8;
+      }
+      .status-unavailable {
+        background-color: #dc3545;
+      }
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .url-patterns {
+        margin-top: 20px;
+      }
+      .pattern-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .pattern-input {
+        flex-grow: 1;
+      }
+      .remove-pattern {
+        background: transparent;
+        color: #dc3545;
+        border: 1px solid #dc3545;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .domain-only {
+        background: transparent;
+        color: #007bff;
+        border: 1px solid #007bff;
+      }
+      .add-pattern {
+        background: #0D6EF9;
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+      .api-key-container {
+        display: flex;
+        align-items: center;
+        gap: 8px; /* Space between button and input */
+      }
+      .api-key-container input[type="text"],
+      .api-key-container input[type="password"] {
+        flex-grow: 1; /* Input takes remaining space */
+        width: auto; /* Override general 100% width */
+      }
+      .api-key-toggle-button {
+        padding: 8px 12px; /* Match input height better */
+        flex-shrink: 0; /* Prevent button from shrinking */
+        /* Use default button styles or customize further if needed */
+        height: 34px; /* Explicit height to match input with 8px padding + 1px border * 2 + font */
+      }
+      .utilery-link {
+        background-color: #0D6EF9;
+        color: white;
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      .trim-button {
+        padding: 5px 8px;
+      }
+      .btn-outline-primary {
+        background-color: transparent;
+        border: 1px solid #007bff;
+        color: #007bff;
+      }
+      .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+      }
+      .time-saved {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+        background-color: #F75F5E;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+      }
+      .info-icon {
+        cursor: pointer;
+        font-weight: bold;
+        color: #999;
+        margin-left: 5px;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        text-align: center;
+        line-height: 18px;
+      }
+      .info-box {
+        display: none;
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f0f0f0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 14px;
+        color: #333;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #F75F5E;
+      }
+      .flex-container {
+        display: flex;
+        align-items: center;
+      }
+      .flex-container .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .flex-container label {
+        margin-bottom: 0;
+        margin-right: 10px;
+      }
+      .flex-container select {
+        width: auto;
+      }
+      .form-group-inline {
+        display: flex;
+        align-items: center;
+      }
+      .form-group-inline label {
+        margin-bottom: 0;
+        margin-right: 10px;
+      }
+      .form-group-inline input {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Zummarize Settings</h1>
+
+      <div id="timeSavedSection" class="time-saved"></div>
+      <div id="timeSavedInfoBox" class="info-box">
+        <ul>
+          <li>Average English word length is 4.7 chars. Including spaces, ~6.</li>
+          <li>Average reading speed is ~250 words per minute.</li>
+          <li>Minutes saved is calculated as (input char length - output char length)/(250*6).</li>
+        </ul>
+      </div>
+
+      <div id="summarizerStatusSection" class="status-section"></div>
+
+      <div class="form-group" style="display: none;">
+        <label for="apiKey">API Key:</label>
+        <div class="api-key-container">
+          <button
+            id="toggleApiKeyVisibility"
+            type="button"
+            class="api-key-toggle-button"
+          >
+            Show
+          </button>
+          <input type="text" id="apiKey" placeholder="Enter your API key" />
+        </div>
+      </div>
+
+
+      <div id="summarizerOptions" style="display: none;">
+        <div class="flex-container">
+          <div class="form-group">
+            <label for="summaryType">Summary Type:</label>
+            <select id="summaryType">
+              <option value="tldr">TL;DR</option>
+              <option value="teaser">Teaser</option>
+              <option value="key-points">Key Points</option>
+              <option value="headline">Headline</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="summaryLength" style="margin-left: 10px;">Length:</label>
+            <select id="summaryLength">
+              <option value="short">Short</option>
+              <option value="medium">Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group form-group-inline">
+          <label for="fontSize">Font Size:</label>
+          <input type="number" id="fontSize" min="10" max="30" style="width: auto;">
+        <span style="margin-left: 10px; font-style: italic; font-size: 0.9em; color: #666;">(note: some sites do not respect the font size change)</span>
+        </div>
+      </div>
+
+      <div class="url-patterns">
+        <label>Auto-summarize URLs starting with:</label>
+        <div>
+          <button id="addPattern" class="add-pattern">Add URL</button>
+          <button id="exportPatternsButton" class="btn-outline-primary">Export</button>
+          <button id="importPatternsButton" class="btn-outline-primary">Import</button>
+          <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            style="display: none"
+          />
+          <button id="saveButton" class="btn-outline-primary">Save Settings</button>
+          <span id="status" class="status"></span>
+        </div>
+        <!-- <button id="saveButton">Save Settings</button> -->
+        <!-- <div id="status" class="status"></div> -->
+        <p><i>E.g. https://www.site.com/news/</i></p>
+        <div id="patternContainer"></div>
+      </div>
+
+      <hr style="border: 0; height: 1px; background-color: #ddd;">
+
+      <div class="footer">
+        Created with &hearts; by <a href="https://www.linkedin.com/in/sathishvj/" target="_blank" style="color: inherit; text-decoration: none;">sathish vj</a> and <a href="https://utilery.com?ur=zummarize_extension" target="_blank" class="utilery-link">Utilery</a>
+      </div>
+    </div>
+    <script src="summarizer.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
